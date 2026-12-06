@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FileHost.net upload widget</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h1>Upload a video</h1>
+    <div data-filehost-uploader data-token-url="token.php"></div>
+    <ul id="done"></ul>
+
+    <script src="https://filehost.net/assets/js/filehost-uploader.js" defer></script>
+    <script>
+    document.addEventListener('filehost:uploaded', function (e) {
+        var li = document.createElement('li');
+        li.innerHTML = '<a target="_blank" rel="noopener"></a>';
+        li.firstChild.href = e.detail.watch_url;
+        li.firstChild.textContent = e.detail.code;
+        document.getElementById('done').appendChild(li);
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "@filehost/upload-widget",
+  "version": "1.0.0",
+  "description": "Let visitors upload videos to your FileHost.net account without exposing your API key",
+  "main": "./filehost-uploader.js",
+  "files": [
+    "filehost-uploader.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "filehost",
+    "video upload",
+    "upload widget",
+    "chunked upload",
+    "resumable"
+  ],
+  "homepage": "https://filehost.net/integrations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FileHostNet/filehost-upload-widget.git"
+  },
+  "bugs": {
+    "email": "support@filehost.net"
+  },
+  "author": "FileHost.net <support@filehost.net>",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
