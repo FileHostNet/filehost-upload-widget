@@ -1,6 +1,6 @@
 {
   "name": "@filehost/upload-widget",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Let visitors upload videos to your FileHost.net account without exposing your API key",
   "main": "./filehost-uploader.js",
   "files": [

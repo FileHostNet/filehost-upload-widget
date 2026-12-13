@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-13)
+
+- Faster uploads: every chunk of an upload goes to one address (index in `X-Chunk-Index`), so the browser asks the CORS preflight once per upload instead of before every chunk; the first chunk goes alone until it is under way, then 3 chunks are in flight, up to 8 on a fast connection.
+
 ## 1.0.0 (2026-12-06)
 
 - First release: drop-in element, `FileHostUploader.upload()`, chunked uploads with retries, browser upload tokens.
