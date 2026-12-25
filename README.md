@@ -4,7 +4,7 @@ Let visitors of your site upload videos straight to your [FileHost.net](https://
 
 ## How it works
 
-1. Your server asks FileHost.net for a **browser upload token** with your API key: `GET https://filehost.net/api/upload/token` (optional `fld_id` for a folder, `ttl` 60 to 86400 seconds, default 3600).
+1. Your server asks FileHost.net for a **browser upload token** with your API key: `GET https://api.filehost.net/upload/token` (optional `fld_id` for a folder, `ttl` 60 to 86400 seconds, default 3600).
 2. The page gets the token from your server and uploads with it. The token only allows uploads, ends when it expires, and stops working when you revoke the key.
 3. When a video is uploaded, the widget fires `filehost:uploaded` with `{code, watch_url, embed_url}`.
 
@@ -13,7 +13,7 @@ Let visitors of your site upload videos straight to your [FileHost.net](https://
 Server (PHP, see [examples/token.php](examples/token.php); Node.js: [examples/token-node.mjs](examples/token-node.mjs)):
 
 ```php
-// returns {"token": "fhut_...", "upload_url": "https://filehost.net/api/uploads/chunked"}
+// returns {"token": "fhut_...", "upload_url": "https://api.filehost.net/uploads/chunked"}
 ```
 
 Page ([examples/index.html](examples/index.html)):
@@ -35,7 +35,7 @@ Use the hosted script above, or ship `filehost-uploader.js` from this repository
 ```js
 FileHostUploader.upload(file, {
   token: 'fhut_...',                 // from your server
-  uploadUrl: 'https://filehost.net/api/uploads/chunked',
+  uploadUrl: 'https://api.filehost.net/uploads/chunked',
   title: 'My video',                 // optional
   onProgress: (sent, total) => {},   // optional
 }).then((video) => console.log(video.code, video.watch_url));

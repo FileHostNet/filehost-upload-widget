@@ -7,7 +7,7 @@
 $apiKey = getenv('FILEHOST_API_KEY');          // your FileHost.net API key
 $folder = '';                                  // optional: folder id (fld_id) for these uploads
 
-$url = 'https://filehost.net/api/upload/token?' . http_build_query(array_filter([
+$url = 'https://api.filehost.net/upload/token?' . http_build_query(array_filter([
     'ttl' => 3600,
     'fld_id' => $folder,
 ]));
