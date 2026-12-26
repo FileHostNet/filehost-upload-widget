@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.0.3 (2026-12-26)
 
+- Finishing is asked for again for up to 15 minutes, so a saved file is not shown as failed; Retry then asks for the result instead of sending the file again.
+- A full encoding queue is waited out, and a token that expired before the start is fetched once more.
+- Files that are not videos answer with their page and no player address. Dropped files that do not match `data-accept` (default `video/*`) are refused.
+- A second address takes over when the first does not answer. A file that fails stops all its requests.
+- Two files are sent at once, the others wait.
+- Cancel and Retry for every file, an `AbortSignal` in the JavaScript API, clear states, and a warning before leaving the page.
+- Works with keyboard and screen readers, all texts can be replaced, and right to left layouts are followed.
 - Upload tokens take videos only, so visitors cannot store other files in your account. Add `files=1` to the token request to allow every kind of file.
 
 ## 1.0.2 (2026-12-25)

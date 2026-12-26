@@ -6,7 +6,7 @@ Let visitors of your site upload videos straight to your [FileHost.net](https://
 
 1. Your server asks FileHost.net for a **browser upload token** with your API key: `GET https://api.filehost.net/upload/token` (optional `fld_id` for a folder, `ttl` 60 to 86400 seconds, default 3600). It takes videos only; `files=1` allows every kind of file.
 2. The page gets the token from your server and uploads with it. The token only allows uploads, ends when it expires, and stops working when you revoke the key.
-3. When a video is uploaded, the widget fires `filehost:uploaded` with `{code, watch_url, embed_url}`.
+3. When a file is uploaded, the widget fires `filehost:uploaded` with `{code, kind, watch_url, embed_url}`. A file that is not a video (`kind: 'file'`) has the address of its page in `watch_url` and an empty `embed_url`.
 
 ## Quick start
 
@@ -33,22 +33,34 @@ Use the hosted script above, or ship `filehost-uploader.js` from this repository
 ## JavaScript API
 
 ```js
+const controller = new AbortController();
+
 FileHostUploader.upload(file, {
   token: 'fhut_...',                 // from your server
   uploadUrl: 'https://api.filehost.net/uploads/chunked',
   title: 'My video',                 // optional
+  signal: controller.signal,         // optional, abort() cancels the upload
   onProgress: (sent, total) => {},   // optional
+  onState: (state) => {},            // optional: 'waiting', 'uploading', 'finishing'
 }).then((video) => console.log(video.code, video.watch_url));
 
-FileHostUploader.mount(element);     // turn an element into a drop zone (done automatically for [data-filehost-uploader])
+FileHostUploader.mount(element, { messages: {} }); // turn an element into a drop zone (done automatically for [data-filehost-uploader])
 ```
+
+Instead of `token`, `getToken: () => fetch('/token.php').then((r) => r.json())` asks for a token only when the upload starts, and once more when it expired. Once the whole file is sent (`finishing`), aborting does nothing: the file is being saved.
 
 | Attribute | Meaning |
 |---|---|
 | `data-token-url` | Address on your site that returns `{token, upload_url}` (or the full FileHost.net answer) |
 | `data-label` | Drop zone text |
+| `data-accept` | File types taken, as in `<input accept>` (default `video/*`). Other types than videos also need a token made with `files=1` |
+| `data-messages` | JSON with your own texts |
 
-Events on the element: `filehost:uploaded` (`detail`: `{code, watch_url, embed_url}`) and `filehost:error` (`detail`: `{file, message}`).
+Events on the element: `filehost:uploaded` (`detail`: `{code, kind, watch_url, embed_url}`) and `filehost:error` (`detail`: `{file, message}`).
+
+### Texts
+
+Replace any of them with `data-messages` or the `messages` option: `label`, `waiting`, `waitingQueue`, `uploading` (`{percent}`, `{size}`), `finishing`, `done`, `failed` (`{message}`), `canceled`, `cancel`, `retry`, `cancelFile` and `retryFile` (`{name}`, read by screen readers), `notAccepted`, `missingToken`, `noToken`, `tokenNotJson`, `startFailed`, `uploadFailed`, `connectionLost`, `unconfirmed`. Messages sent by FileHost.net are shown as they are. The layout follows the `dir` of your page, right to left included.
 
 ## Security
 
@@ -58,7 +70,7 @@ Events on the element: `filehost:uploaded` (`detail`: `{code, watch_url, embed_u
 
 ## Browser support
 
-Current Chrome, Edge, Firefox and Safari. Uploads are sent in chunks (3 at a time) and retried with backoff.
+Current Chrome, Edge, Firefox and Safari. Two files are sent at once and the others wait. Each goes up in chunks (up to 8 at a time on a fast connection) that are retried with backoff, over a second address when the first cannot be reached. When the account's encoding queue is full, the widget waits and starts on its own.
 
 ## License
 
