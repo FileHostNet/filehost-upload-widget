@@ -4,7 +4,7 @@ Let visitors of your site upload videos straight to your [FileHost.net](https://
 
 ## How it works
 
-1. Your server asks FileHost.net for a **browser upload token** with your API key: `GET https://api.filehost.net/upload/token` (optional `fld_id` for a folder, `ttl` 60 to 86400 seconds, default 3600).
+1. Your server asks FileHost.net for a **browser upload token** with your API key: `GET https://api.filehost.net/upload/token` (optional `fld_id` for a folder, `ttl` 60 to 86400 seconds, default 3600). It takes videos only; `files=1` allows every kind of file.
 2. The page gets the token from your server and uploads with it. The token only allows uploads, ends when it expires, and stops working when you revoke the key.
 3. When a video is uploaded, the widget fires `filehost:uploaded` with `{code, watch_url, embed_url}`.
 

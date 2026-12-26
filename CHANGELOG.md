@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Upload tokens take videos only, so visitors cannot store other files in your account. Add `files=1` to the token request to allow every kind of file.
+
 ## 1.0.2 (2026-12-25)
 
 - The default upload address is on the API host, `https://api.filehost.net` (was `https://filehost.net`). An address given by the upload token is used as before.
