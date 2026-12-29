@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 (2026-12-29)
+
+- New look: a drop zone with an icon, and a card for every file with its state, progress bar and buttons.
+- `--fhu-accent` sets the accent color, `data-hint` (or the `hint` text) adds a second line to the drop zone.
+- Faster uploads: more parts are sent at once from the start.
+- Animations stay off for visitors who ask their system for less motion.
+
 ## 1.0.3 (2026-12-26)
 
 - Finishing is asked for again for up to 15 minutes, so a saved file is not shown as failed; Retry then asks for the result instead of sending the file again.
