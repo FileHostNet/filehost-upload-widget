@@ -2,6 +2,11 @@
 
 Let visitors of your site upload videos straight to your [FileHost.net](https://filehost.net) account. One script, no dependencies, resumable chunked uploads, and your API key never reaches the browser.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/uploading-dark.png">
+  <img src=".github/screenshots/uploading-light.png" alt="The widget on a page: a drop zone, one video done, two uploading with progress bars and one waiting">
+</picture>
+
 ## How it works
 
 1. Your server asks FileHost.net for a **browser upload token** with your API key: `GET https://api.filehost.net/upload/token` (optional `fld_id` for a folder, `ttl` 60 to 86400 seconds, default 3600). It takes videos only; `files=1` allows every kind of file.
