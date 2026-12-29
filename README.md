@@ -1,11 +1,17 @@
 # FileHost.net upload widget
 
-Let visitors of your site upload videos straight to your [FileHost.net](https://filehost.net) account. One script, no dependencies, resumable chunked uploads, and your API key never reaches the browser.
+![Video uploads on your own site: the widget on a page, one video done and two uploading](.github/screenshots/preview.webp)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/uploading-dark.png">
-  <img src=".github/screenshots/uploading-light.png" alt="The widget on a page: a drop zone, one video done, two uploading with progress bars and one waiting">
-</picture>
+Add a drop zone to your page and visitors upload videos straight to your [FileHost.net](https://filehost.net) account, ready to stream and embed.
+
+- **One script tag**, no dependencies, no build step.
+- **Large files**: sent in parts, several at a time, and only the missing parts again after a lost connection.
+- **Safe**: visitors get a short-lived upload token, your API key stays on your server.
+- **Fits your site**: your accent color, your texts, light and dark, right to left, keyboard and screen readers.
+
+| Light | Dark |
+|---|---|
+| ![The widget on a light page](.github/screenshots/widget-light.webp) | ![The widget on a dark page](.github/screenshots/widget-dark.webp) |
 
 ## How it works
 
@@ -58,14 +64,23 @@ Instead of `token`, `getToken: () => fetch('/token.php').then((r) => r.json())` 
 |---|---|
 | `data-token-url` | Address on your site that returns `{token, upload_url}` (or the full FileHost.net answer) |
 | `data-label` | Drop zone text |
+| `data-hint` | A second, smaller line in the drop zone, such as `MP4, MOV, MKV and more, up to 10 GB` |
 | `data-accept` | File types taken, as in `<input accept>` (default `video/*`). Other types than videos also need a token made with `files=1` |
 | `data-messages` | JSON with your own texts |
 
 Events on the element: `filehost:uploaded` (`detail`: `{code, kind, watch_url, embed_url}`) and `filehost:error` (`detail`: `{file, message}`).
 
+### Colors
+
+The widget takes the text color of your page, so it suits light and dark pages alike. Set the accent color in your CSS:
+
+```css
+[data-filehost-uploader] { --fhu-accent: #0a7d4f; }
+```
+
 ### Texts
 
-Replace any of them with `data-messages` or the `messages` option: `label`, `waiting`, `waitingQueue`, `uploading` (`{percent}`, `{size}`), `finishing`, `done`, `failed` (`{message}`), `canceled`, `cancel`, `retry`, `cancelFile` and `retryFile` (`{name}`, read by screen readers), `notAccepted`, `missingToken`, `noToken`, `tokenNotJson`, `startFailed`, `uploadFailed`, `connectionLost`, `unconfirmed`. Messages sent by FileHost.net are shown as they are. The layout follows the `dir` of your page, right to left included.
+Replace any of them with `data-messages` or the `messages` option: `label`, `hint`, `waiting`, `waitingQueue`, `uploading` (`{percent}`, `{size}`), `finishing`, `done`, `failed` (`{message}`), `canceled`, `cancel`, `retry`, `cancelFile` and `retryFile` (`{name}`, read by screen readers), `notAccepted`, `missingToken`, `noToken`, `tokenNotJson`, `startFailed`, `uploadFailed`, `connectionLost`, `unconfirmed`. Messages sent by FileHost.net are shown as they are. The layout follows the `dir` of your page, right to left included.
 
 ## Security
 
